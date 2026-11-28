@@ -45,9 +45,9 @@ public final class SelfTest {
 	}
 
 	public static void run(MinecraftServer server) {
+		ServerLevel level = server.overworld();
+		level.setChunkForced(ORIGIN.getX() >> 4, ORIGIN.getZ() >> 4, true);
 		try {
-			ServerLevel level = server.overworld();
-			level.setChunkForced(ORIGIN.getX() >> 4, ORIGIN.getZ() >> 4, true);
 			level.getChunk(ORIGIN.getX() >> 4, ORIGIN.getZ() >> 4);
 
 			testWallAnchor(level);
@@ -58,6 +58,8 @@ public final class SelfTest {
 			testRope(level);
 		} catch (Throwable t) {
 			LadderHang.LOGGER.error("SELFTEST упал", t);
+		} finally {
+			level.setChunkForced(ORIGIN.getX() >> 4, ORIGIN.getZ() >> 4, false);
 		}
 	}
 

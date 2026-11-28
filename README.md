@@ -16,8 +16,9 @@ downwards — a rope you lower into a ravine. Vanilla clients need nothing insta
 The support check mirrors `VineBlock`: `wall behind || same ladder above`. A ladder above must face the
 same way, otherwise the column would look broken.
 
-Breaking the wall behind any ladder in the middle of a chain drops that ladder and everything hanging
-under it; ladders that still have their own wall stay.
+A ladder without a wall behind it hangs from a matching ladder above; breaking the wall behind a ladder
+in the middle of a chain does not drop the ladders under it — they keep hanging from the ladder above.
+That is the rope: a ladder with neither a wall nor a matching ladder above still breaks.
 
 ## Lowering the rope
 

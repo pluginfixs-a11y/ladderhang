@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Спуск «канатом»: правый клик лестницей по лестнице наращивает цепочку снизу на один блок.
@@ -52,11 +53,14 @@ public final class LadderAction {
 		}
 
 		BlockPos target = bottom.below();
+		if (player.distanceToSqr(Vec3.atCenterOf(target)) > 64) {
+			return InteractionResult.PASS;
+		}
 		if (!level.isInWorldBounds(target) || !level.getBlockState(target).canBeReplaced()) {
 			return InteractionResult.PASS;
 		}
-		// Права спрашиваем как ванильная установка блока: в adventure и в защищённых регионах
-		// mayUseItemAt вернёт false, а наш обработчик иначе обходил бы запрет.
+		// Права спрашиваем как ванильная установка блока: в adventure mayUseItemAt
+		// вернёт false, а наш обработчик иначе обходил бы запрет.
 		if (player.isSpectator() || !player.mayUseItemAt(target, hit.getDirection(), held)) {
 			return InteractionResult.PASS;
 		}

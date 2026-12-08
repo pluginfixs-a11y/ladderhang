@@ -10,6 +10,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LadderBlock;
@@ -77,8 +78,9 @@ public final class LadderAction {
 		}
 		level.playSound(null, target, SoundEvents.LADDER_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
 		if (player instanceof ServerPlayer serverPlayer) {
-			serverPlayer.swing(hand);
+			serverPlayer.swing(hand, SwingAnimation.DEFAULT, false);
 		}
 		return InteractionResult.SUCCESS_SERVER;
 	}
 }
+

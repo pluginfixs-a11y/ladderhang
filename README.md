@@ -1,12 +1,12 @@
 # LadderHang
 
-Server-side Fabric mod for Minecraft **26.2**. Ladders hang like vines: one anchor on a wall, everything
+Server-side Fabric mod for Minecraft **26.3**. Ladders hang like vines: one anchor on a wall, everything
 below it hangs in the air. Right-click a ladder with a ladder in hand and the chain grows one block
 downwards — a rope you lower into a ravine. Vanilla clients need nothing installed.
 
 ## Rules
 
-| situation | vanilla 26.2 | with LadderHang |
+| situation | vanilla 26.3 | with LadderHang |
 |---|---|---|
 | solid block behind the ladder | stays | stays |
 | no block behind, ladder above with the same facing | breaks | **stays** |
